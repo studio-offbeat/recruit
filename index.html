@@ -97,6 +97,21 @@
     .g-bar{display:none}
   }
 
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:calc(100vw - 160px);max-height:calc(100vh - 120px);object-fit:contain;transform:scale(.97);transition:transform .3s ease,opacity .2s;user-select:none;-webkit-user-drag:none}
+  .lb.on img{transform:none}
+  .lb button{position:absolute;background:none;border:0;color:var(--fg);font:400 15px/1 Inter,sans-serif;letter-spacing:-.01em;cursor:pointer;padding:14px;opacity:.7;transition:opacity .2s}
+  .lb button:hover{opacity:1}
+  .lb .x{top:14px;right:calc(var(--pad) - 14px)}
+  .lb .prev{left:calc(var(--pad) - 14px);top:50%;transform:translateY(-50%);font-size:26px}
+  .lb .next{right:calc(var(--pad) - 14px);top:50%;transform:translateY(-50%);font-size:26px}
+  .lb .n{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:400 13px/1 Inter,sans-serif;color:var(--mute)}
+  .shot img{cursor:zoom-in}
+  @media (max-width:800px){.lb img{max-width:100vw;max-height:80vh}.lb .prev,.lb .next{display:none}}
+
   /* clients marquee */
   .clients{padding:120px 0}
   .clients .head{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:0 var(--pad);margin-bottom:48px}
@@ -210,6 +225,7 @@
       <figure class="shot" style="aspect-ratio:1067/1600"><img src="img/work/17.avif" alt="" loading="lazy" decoding="async" width="1067" height="1600"></figure>
       <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/19.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       <figure class="shot" style="aspect-ratio:1600/667"><img src="img/work/21.avif" alt="" loading="lazy" decoding="async" width="1600" height="667"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/23.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       </div>
       <div class="g-strip" data-dir="-1">
       <figure class="shot" style="aspect-ratio:1600/1059"><img src="img/work/02.avif" alt="" loading="lazy" decoding="async" width="1600" height="1059"></figure>
@@ -222,6 +238,7 @@
       <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/16.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/18.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/20.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/22.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       </div>
     </div>
     <div class="g-bar" id="gTrack" role="slider" aria-label="작업 이미지 위치" tabindex="0"><i id="gBar"></i></div>
@@ -234,7 +251,7 @@
     <h2>얻어갈 수 있는 것</h2>
     <dl class="items">
       <div><dt>문화예술의 최전선</dt><dd>국내 최고 수준의 예술 단체·창작자들과 호흡하며 쉽게 쌓을 수 없는 포트폴리오를 만듭니다.</dd></div>
-      <div><dt>서촌 스튜디오 오프비트</dt><dd>스튜디오이자 복합문화공간. 공간과 영상·사진이 입체적으로 연결되는 실무를 경험합니다.</dd></div>
+      <div><dt>서촌 스튜디오 오프비트</dt><dd>스튜디오이자 복합문화공간인 오프비트에서, 공간과 영상·사진이 입체적으로 연결되는 실무를 경험합니다.</dd></div>
       <div><dt>넓은 창작 스펙트럼</dt><dd>다채로운 현장 출장과 장르를 넘나드는 프로젝트로 시야가 넓어집니다.</dd></div>
       <div><dt>기준치가 높은 동료</dt><dd>서로의 작업에 건강한 자극을 주고받으며 오프비트의 기준과 평판을 함께 만듭니다.</dd></div>
     </dl>
@@ -294,6 +311,13 @@
   <a href="https://www.offbeat.kr/">offbeat.kr ↗</a>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="닫기">Close ✕</button>
+  <button class="prev" id="lbPrev" aria-label="이전">←</button>
+  <button class="next" id="lbNext" aria-label="다음">→</button>
+  <div class="n" id="lbN"></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>/* Lenis 1.3.30 (MIT) — smooth wheel scrolling */
@@ -328,7 +352,7 @@
       rows.forEach(r => r._t = Math.max(0, r.scrollWidth - innerWidth));
       travel = Math.max(0, ...rows.map(r => r._t));
       pin = travel / SPEED;
-      holdA = innerHeight * .24; holdB = innerHeight * .9;
+      holdA = innerHeight * .17; holdB = innerHeight * .63;
       g.style.height = (innerHeight + holdA + pin + holdB) + 'px';
     }
     const prog = () => { const r = g.getBoundingClientRect(); return Math.min(1, Math.max(0, (-r.top - holdA) / Math.max(1, pin))); };
@@ -395,6 +419,46 @@
     rowsEl.addEventListener('pointermove', e => { if (sx===null) return; const top = sy - (e.clientX - sx)/SPEED; if (window.lenis) lenis.scrollTo(top, {immediate:true}); else window.scrollTo({top, behavior:'instant'}); });
     rowsEl.addEventListener('pointerup', () => sx=null); rowsEl.addEventListener('pointercancel', () => sx=null);
     rowsEl.querySelectorAll('img').forEach(i => i.draggable = false);
+  })();
+
+
+  // lightbox: click a photo to enlarge (a drag is not a click)
+  (() => {
+    const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), num = document.getElementById('lbN');
+    const list = [...document.querySelectorAll('.shot img')];
+    let i = 0, down = null;
+    function show(k){
+      i = (k + list.length) % list.length;
+      img.style.opacity = 0;
+      const src = list[i].getAttribute('src');
+      const pre = new Image(); pre.onload = () => { img.src = src; img.style.opacity = 1; }; pre.src = src;
+      num.textContent = String(i+1).padStart(2,'0') + ' / ' + String(list.length).padStart(2,'0');
+    }
+    function open(k){ show(k); lb.classList.add('on'); if (window.lenis) lenis.stop(); document.getElementById('lbX').focus({preventScroll:true}); }
+    function close(){ lb.classList.remove('on'); if (window.lenis) lenis.start(); }
+    list.forEach((el, k) => {
+      el.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY}; });
+      el.addEventListener('click', e => {
+        if (down && Math.hypot(e.clientX-down.x, e.clientY-down.y) > 6) return;
+        open(k);
+      });
+    });
+    document.getElementById('lbX').onclick = close;
+    document.getElementById('lbPrev').onclick = e => { e.stopPropagation(); show(i-1); };
+    document.getElementById('lbNext').onclick = e => { e.stopPropagation(); show(i+1); };
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    addEventListener('keydown', e => {
+      if (!lb.classList.contains('on')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(i-1);
+      if (e.key === 'ArrowRight') show(i+1);
+    });
+    let tx = null;
+    lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', e => {
+      if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    });
   })();
 
   // showreel: sound toggle, pause when off-screen
