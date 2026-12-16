@@ -87,7 +87,8 @@
   .g-bar:hover,.g-bar.drag{height:3px}
   .g-bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--fg);pointer-events:none}
   .g-rows.grab{cursor:grab}
-  @media (max-width:800px),(prefers-reduced-motion:reduce){
+  @media (max-width:800px){.shot{height:22vh}.g-sticky{gap:20px}}
+  @media (prefers-reduced-motion:reduce){
     .gallery{height:auto}
     .g-sticky{position:static;height:auto;padding:80px 0}
     .g-strip{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;transform:none!important}
@@ -303,8 +304,8 @@
   (() => {
     const g = document.getElementById('gallery'), rowsEl = document.getElementById('gStrip');
     const rows = [...rowsEl.querySelectorAll('.g-strip')], bar = document.getElementById('gBar'), track = document.getElementById('gTrack');
-    const mq = matchMedia('(max-width:800px),(prefers-reduced-motion:reduce)');
-    const SPEED = 1.8; // horizontal px per scrolled px
+    const mq = matchMedia('(prefers-reduced-motion:reduce)');
+    const SPEED = innerWidth < 800 ? 2.2 : 1.8; // horizontal px per scrolled px
     let travel = 0, pin = 0;
     function size(){
       if (mq.matches){ g.style.height=''; rows.forEach(r=>r.style.transform=''); return; }
