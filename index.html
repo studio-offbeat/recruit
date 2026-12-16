@@ -98,6 +98,21 @@
   }
 
 
+
+  /* studio feature */
+  .feature{row-gap:clamp(16px,2vw,28px);padding-top:40px}
+  .f-label{grid-column:1/13}
+  .feature figure img{object-fit:cover;filter:none;cursor:zoom-in}
+  .f1{grid-column:1/13}
+  .f2{grid-column:1/8}
+  .f4{grid-column:9/12;grid-row:span 2;margin-top:18%}
+  .f3{grid-column:3/8}
+  .f-cap{grid-column:1/8;font-size:13px;color:var(--mute);font-family:Pretendard,sans-serif}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:800px){.f1,.f2,.f3,.f4,.f-cap{grid-column:1/13;grid-row:auto;margin-top:0}.f4{width:70%;justify-self:end}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
   /* lightbox */
   .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
   .lb.on{opacity:1;pointer-events:auto}
@@ -227,6 +242,7 @@
       <figure class="shot" style="aspect-ratio:1600/667"><img src="img/work/21.avif" alt="" loading="lazy" decoding="async" width="1600" height="667"></figure>
       <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/23.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       <figure class="shot" style="aspect-ratio:1132/1600"><img src="img/work/24.avif" alt="" loading="lazy" decoding="async" width="1132" height="1600"></figure>
+      <figure class="shot" style="aspect-ratio:700/985"><img src="img/work/27.avif" alt="" loading="lazy" decoding="async" width="700" height="985"></figure>
       </div>
       <div class="g-strip" data-dir="-1">
       <figure class="shot" style="aspect-ratio:1600/1059"><img src="img/work/02.avif" alt="" loading="lazy" decoding="async" width="1600" height="1059"></figure>
@@ -261,6 +277,17 @@
   </div>
 </section>
 
+<!-- 스튜디오 공간: 크게 보는 에디토리얼 레이아웃 -->
+<section class="feature" aria-label="스튜디오 공간">
+  <div class="label f-label">( The Studio )</div>
+  <figure class="f f1 reveal" style="aspect-ratio:2048/1365"><img src="img/feature/01.avif" alt="" loading="lazy" decoding="async"></figure>
+  <figure class="f f2 reveal" style="aspect-ratio:1920/1080"><img src="img/feature/02.avif" alt="" loading="lazy" decoding="async"></figure>
+  <figure class="f f4 reveal" style="aspect-ratio:1600/2400"><img src="img/feature/04.avif" alt="" loading="lazy" decoding="async"></figure>
+  <figure class="f f3 reveal" style="aspect-ratio:1920/1080"><img src="img/feature/03.avif" alt="" loading="lazy" decoding="async"></figure>
+  <p class="f-cap">서울 종로구 서촌 · Studio OFF-BEAT</p>
+</section>
+
+
 <section>
   <div class="label">( 04 ) Who We're Looking For</div>
   <div class="body">
@@ -277,7 +304,7 @@
 <div class="clients">
   <div class="head">
     <div class="label">( 05 ) Clients</div>
-    <p>이런 곳과 함께해왔습니다</p>
+    <p>함께 작업한 기관과 브랜드</p>
   </div>
   <div class="row" style="--dur:90s" data-names="예술의전당|세종문화회관|아시아문화전당|국립극단|국립국악원|국립발레단|국립현대무용단|국가유산진흥원|서울시무용단|서울시뮤지컬단|서울시발레단|서울문화재단|종로문화재단|서울남산돈화문국악당"></div>
   <div class="row rev" style="--dur:80s" data-names="(사)한국공연프로듀서협회|한국고등교육재단|삼성전자|네이버|카카오|토스|조선호텔앤리조트|나이스투자파트너스|널위한문화예술|어둠속의대화|선을만나다|왓언에픽|오아에이전시|모든컴퍼니"></div>
@@ -425,10 +452,13 @@
   })();
 
 
+  // reveal on scroll
+  (() => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15}); document.querySelectorAll('.reveal').forEach(el => io.observe(el)); })();
+
   // lightbox: click a photo to enlarge (a drag is not a click)
   (() => {
     const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), num = document.getElementById('lbN');
-    const list = [...document.querySelectorAll('.shot img')];
+    const list = [...document.querySelectorAll('.feature img, .shot img')];
     let i = 0, down = null;
     function show(k){
       i = (k + list.length) % list.length;
