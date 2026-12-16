@@ -58,6 +58,18 @@
 
 
 
+
+  /* reel */
+  .reel video{filter:none;object-fit:cover;cursor:pointer}
+  .sound{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:rgba(10,10,10,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--fg);border:1px solid rgba(250,250,250,.18);border-radius:999px;padding:9px 16px 9px 14px;font:400 13px/1 Inter,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:background .2s}
+  .sound:hover{background:rgba(10,10,10,.8)}
+  .sound b{font-weight:400;min-width:62px;text-align:left}
+  .bars{display:flex;align-items:flex-end;gap:2px;height:12px}
+  .bars i{width:2px;height:3px;background:var(--fg);border-radius:1px}
+  .sound.on .bars i{animation:eq .9s ease-in-out infinite}
+  .sound.on .bars i:nth-child(2){animation-delay:-.3s}.sound.on .bars i:nth-child(3){animation-delay:-.6s}.sound.on .bars i:nth-child(4){animation-delay:-.15s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+
   /* gallery */
   .gallery{position:relative;height:300vh}
   .g-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px}
@@ -148,9 +160,10 @@
   </div>
 </div>
 
-<!-- 메인 영상: img/hero.mp4 (무음 루프) 또는 hero.avif -->
-<figure class="hero-media" data-ph="hero (16:9)">
-  <video src="img/hero.mp4" autoplay muted loop playsinline onerror="this.remove()"></video>
+<!-- 쇼릴: 자동재생(무음) + 사운드 토글 -->
+<figure class="hero-media reel" id="reel">
+  <video id="reelVideo" src="video/showreel.mp4" poster="img/showreel-poster.avif" autoplay muted loop playsinline preload="metadata"></video>
+  <button class="sound" id="soundBtn" aria-pressed="false" aria-label="사운드 켜기"><span class="bars"><i></i><i></i><i></i><i></i></span><b>Sound Off</b></button>
 </figure>
 
 <section>
@@ -179,7 +192,7 @@
 <!-- 작업 이미지: 세로 스크롤 → 가로로 흐름 (원본 비율 유지) -->
 <div class="gallery" id="gallery">
   <div class="g-sticky">
-    <div class="g-head"><span class="label">( Selected Works )</span><span class="label g-count"><b id="gNow">01</b> / 06</span></div>
+    <div class="g-head"><span class="label">( Selected Works )</span><span class="label g-count"><b id="gNow">01</b> / 08</span></div>
     <div class="g-strip" id="gStrip">
       <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/01.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
       <figure class="shot" style="aspect-ratio:1600/1059"><img src="img/work/02.avif" alt="" loading="lazy" width="1600" height="1059"></figure>
@@ -187,6 +200,8 @@
       <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/04.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
       <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/05.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
       <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/06.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1600"><img src="img/work/07.avif" alt="" loading="lazy" width="1600" height="1600"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/08.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
     </div>
     <div class="g-bar" id="gTrack" role="slider" aria-label="작업 이미지 위치" tabindex="0"><i id="gBar"></i></div>
   </div>
@@ -346,6 +361,25 @@
     strip.addEventListener('pointermove', e => { if (sx===null) return; window.scrollTo({top: sy - (e.clientX - sx), behavior:'instant'}); });
     strip.addEventListener('pointerup', () => sx=null); strip.addEventListener('pointercancel', () => sx=null);
     strip.querySelectorAll('img').forEach(i => i.draggable = false);
+  })();
+
+
+  // showreel: sound toggle, pause when off-screen
+  (() => {
+    const v = document.getElementById('reelVideo'), btn = document.getElementById('soundBtn');
+    if (!v) return;
+    const label = btn.querySelector('b');
+    function setSound(on){
+      v.muted = !on; btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? '사운드 끄기' : '사운드 켜기');
+      label.textContent = on ? 'Sound On' : 'Sound Off';
+      if (on && v.paused) v.play().catch(()=>{});
+    }
+    btn.addEventListener('click', e => { e.stopPropagation(); setSound(v.muted); });
+    v.addEventListener('click', () => setSound(v.muted));
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) v.play().catch(()=>{}); else v.pause();
+    }, {threshold:.25}).observe(v);
   })();
 
   const toast = document.getElementById('toast');
