@@ -102,7 +102,7 @@
   /* studio feature */
   .feature{row-gap:clamp(16px,2vw,28px);padding-top:40px}
   .f-label{grid-column:1/13}
-  .feature figure img{object-fit:cover;filter:none;cursor:zoom-in}
+  .feature figure img{object-fit:cover;filter:none}
   .f1{grid-column:1/13}
   .f2{grid-column:1/8}
   .f4{grid-column:9/12;grid-row:span 2;margin-top:18%}
@@ -243,6 +243,9 @@
       <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/23.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       <figure class="shot" style="aspect-ratio:1132/1600"><img src="img/work/24.avif" alt="" loading="lazy" decoding="async" width="1132" height="1600"></figure>
       <figure class="shot" style="aspect-ratio:700/985"><img src="img/work/27.avif" alt="" loading="lazy" decoding="async" width="700" height="985"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/29.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/31.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/33.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
       </div>
       <div class="g-strip" data-dir="-1">
       <figure class="shot" style="aspect-ratio:1600/1059"><img src="img/work/02.avif" alt="" loading="lazy" decoding="async" width="1600" height="1059"></figure>
@@ -258,6 +261,10 @@
       <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/22.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/25.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
       <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/26.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/28.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1600"><img src="img/work/30.avif" alt="" loading="lazy" decoding="async" width="1600" height="1600"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1600"><img src="img/work/32.avif" alt="" loading="lazy" decoding="async" width="1600" height="1600"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/34.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
       </div>
     </div>
     <div class="g-bar" id="gTrack" role="slider" aria-label="작업 이미지 위치" tabindex="0"><i id="gBar"></i></div>
@@ -279,9 +286,8 @@
 
 <!-- 스튜디오 공간: 크게 보는 에디토리얼 레이아웃 -->
 <section class="feature" aria-label="스튜디오 공간">
-  <div class="label f-label">( The Studio )</div>
-  <figure class="f f1 reveal" style="aspect-ratio:2048/1365"><img src="img/feature/01.avif" alt="" loading="lazy" decoding="async"></figure>
-  <figure class="f f2 reveal" style="aspect-ratio:1920/1080"><img src="img/feature/02.avif" alt="" loading="lazy" decoding="async"></figure>
+  <figure class="f f1 reveal" style="aspect-ratio:1920/1080"><img src="img/feature/02.avif" alt="" loading="lazy" decoding="async"></figure>
+  <figure class="f f2 reveal" style="aspect-ratio:2048/1365"><img src="img/feature/01.avif" alt="" loading="lazy" decoding="async"></figure>
   <figure class="f f4 reveal" style="aspect-ratio:1600/2400"><img src="img/feature/04.avif" alt="" loading="lazy" decoding="async"></figure>
   <figure class="f f3 reveal" style="aspect-ratio:1920/1080"><img src="img/feature/03.avif" alt="" loading="lazy" decoding="async"></figure>
   <p class="f-cap">서울 종로구 서촌 · Studio OFF-BEAT</p>
@@ -304,7 +310,6 @@
 <div class="clients">
   <div class="head">
     <div class="label">( 05 ) Clients</div>
-    <p>함께 작업한 기관과 브랜드</p>
   </div>
   <div class="row" style="--dur:90s" data-names="예술의전당|세종문화회관|아시아문화전당|국립극단|국립국악원|국립발레단|국립현대무용단|국가유산진흥원|서울시무용단|서울시뮤지컬단|서울시발레단|서울문화재단|종로문화재단|서울남산돈화문국악당"></div>
   <div class="row rev" style="--dur:80s" data-names="(사)한국공연프로듀서협회|한국고등교육재단|삼성전자|네이버|카카오|토스|조선호텔앤리조트|나이스투자파트너스|널위한문화예술|어둠속의대화|선을만나다|왓언에픽|오아에이전시|모든컴퍼니"></div>
@@ -442,12 +447,18 @@
       if (window.lenis) lenis.scrollTo(lenis.targetScroll + d); else window.scrollBy({top: d, behavior:'instant'});
     }, {passive:false});
 
-    // mouse drag on the photos
-    let sx=null, sy=0;
+    // mouse drag on the photos (only becomes a drag after real movement, so clicks still open the lightbox)
+    let sx=null, sy=0, dragOn=false;
     rowsEl.classList.add('grab');
-    rowsEl.addEventListener('pointerdown', e => { if (mq.matches || e.pointerType!=='mouse') return; sx=e.clientX; sy=scrollY; rowsEl.setPointerCapture(e.pointerId); e.preventDefault(); });
-    rowsEl.addEventListener('pointermove', e => { if (sx===null) return; const top = sy - (e.clientX - sx)/SPEED; if (window.lenis) lenis.scrollTo(top, {immediate:true}); else window.scrollTo({top, behavior:'instant'}); });
-    rowsEl.addEventListener('pointerup', () => sx=null); rowsEl.addEventListener('pointercancel', () => sx=null);
+    rowsEl.addEventListener('pointerdown', e => { if (mq.matches || e.pointerType!=='mouse') return; sx=e.clientX; sy=window.lenis ? lenis.scroll : scrollY; dragOn=false; });
+    rowsEl.addEventListener('pointermove', e => {
+      if (sx===null) return;
+      if (!dragOn){ if (Math.abs(e.clientX - sx) < 6) return; dragOn = true; rowsEl.setPointerCapture(e.pointerId); }
+      const top = sy - (e.clientX - sx)/SPEED;
+      if (window.lenis) lenis.scrollTo(top, {immediate:true}); else window.scrollTo({top, behavior:'instant'});
+    });
+    const stopDrag = () => { sx=null; setTimeout(()=>dragOn=false, 0); };
+    rowsEl.addEventListener('pointerup', stopDrag); rowsEl.addEventListener('pointercancel', stopDrag);
     rowsEl.querySelectorAll('img').forEach(i => i.draggable = false);
   })();
 
@@ -458,7 +469,7 @@
   // lightbox: click a photo to enlarge (a drag is not a click)
   (() => {
     const lb = document.getElementById('lb'), img = document.getElementById('lbImg'), num = document.getElementById('lbN');
-    const list = [...document.querySelectorAll('.feature img, .shot img')];
+    const list = [...document.querySelectorAll('.shot img')];
     let i = 0, down = null;
     function show(k){
       i = (k + list.length) % list.length;
