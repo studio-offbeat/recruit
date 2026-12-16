@@ -434,6 +434,7 @@
     });
 
     // horizontal wheel / trackpad / shift+wheel while pinned
+    let hT = null, hTimer = 0;
     g.addEventListener('wheel', e => {
       if (mq.matches) return;
       const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
@@ -444,7 +445,12 @@
       if ((p <= 0 && dx < 0) || (p >= 1 && dx > 0)) return;
       e.preventDefault(); e.stopPropagation();
       const d = dx * (e.deltaMode===1 ? 16 : 1) / SPEED;
-      if (window.lenis) lenis.scrollTo(lenis.targetScroll + d); else window.scrollBy({top: d, behavior:'instant'});
+      if (window.lenis){
+        hT = (hT === null ? lenis.targetScroll : hT) + d;
+        hT = Math.min(Math.max(hT, g.offsetTop), g.offsetTop + holdA + pin + holdB);
+        lenis.scrollTo(hT, {lerp: .2});
+        clearTimeout(hTimer); hTimer = setTimeout(() => hT = null, 200);
+      } else window.scrollBy({top: d, behavior:'instant'});
     }, {passive:false});
 
     // mouse drag on the photos (only becomes a drag after real movement, so clicks still open the lightbox)
