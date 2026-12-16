@@ -79,7 +79,7 @@
   .g-count b{font-weight:400;color:var(--fg)}
   .g-count{color:var(--mute)}
   .g-rows{display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px)}
-  .g-strip{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);padding:0 var(--pad);width:max-content;will-change:transform}
+  .g-strip{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);padding:0 var(--pad);width:max-content;will-change:transform;backface-visibility:hidden}
   .shot{height:min(30vh,300px);flex:none;background:var(--ph)}
   .shot img{width:100%;height:100%;object-fit:contain;filter:none}
   .g-bar{margin:0 var(--pad);height:1px;background:var(--line);position:relative;cursor:pointer;transition:height .2s;touch-action:none}
@@ -199,24 +199,24 @@
     <div class="g-head"><span class="label">( Works )</span><span class="label g-count">16</span></div>
     <div class="g-rows" id="gStrip">
       <div class="g-strip" data-dir="1">
-      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/01.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
-      <figure class="shot" style="aspect-ratio:1600/900"><img src="img/work/03.avif" alt="" loading="lazy" width="1600" height="900"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/05.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1600"><img src="img/work/07.avif" alt="" loading="lazy" width="1600" height="1600"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/09.avif" alt="" loading="lazy" width="1600" height="1067"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/11.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/13.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
-      <figure class="shot" style="aspect-ratio:1067/1600"><img src="img/work/15.avif" alt="" loading="lazy" width="1067" height="1600"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/01.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1600/900"><img src="img/work/03.avif" alt="" loading="lazy" decoding="async" width="1600" height="900"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/05.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1600"><img src="img/work/07.avif" alt="" loading="lazy" decoding="async" width="1600" height="1600"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/09.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/11.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/13.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1067/1600"><img src="img/work/15.avif" alt="" loading="lazy" decoding="async" width="1067" height="1600"></figure>
       </div>
       <div class="g-strip" data-dir="-1">
-      <figure class="shot" style="aspect-ratio:1600/1059"><img src="img/work/02.avif" alt="" loading="lazy" width="1600" height="1059"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/04.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/06.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/08.avif" alt="" loading="lazy" width="1600" height="1066"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/10.avif" alt="" loading="lazy" width="1600" height="1067"></figure>
-      <figure class="shot" style="aspect-ratio:1600/900"><img src="img/work/12.avif" alt="" loading="lazy" width="1600" height="900"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1600"><img src="img/work/14.avif" alt="" loading="lazy" width="1600" height="1600"></figure>
-      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/16.avif" alt="" loading="lazy" width="1600" height="1067"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1059"><img src="img/work/02.avif" alt="" loading="lazy" decoding="async" width="1600" height="1059"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/04.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/06.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1066"><img src="img/work/08.avif" alt="" loading="lazy" decoding="async" width="1600" height="1066"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/10.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
+      <figure class="shot" style="aspect-ratio:1600/900"><img src="img/work/12.avif" alt="" loading="lazy" decoding="async" width="1600" height="900"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1600"><img src="img/work/14.avif" alt="" loading="lazy" decoding="async" width="1600" height="1600"></figure>
+      <figure class="shot" style="aspect-ratio:1600/1067"><img src="img/work/16.avif" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>
       </div>
     </div>
     <div class="g-bar" id="gTrack" role="slider" aria-label="작업 이미지 위치" tabindex="0"><i id="gBar"></i></div>
@@ -309,24 +309,35 @@
     let travel = 0, pin = 0;
     function size(){
       if (mq.matches){ g.style.height=''; rows.forEach(r=>r.style.transform=''); return; }
-      travel = Math.max(0, ...rows.map(r => r.scrollWidth - innerWidth));
+      rows.forEach(r => r._t = Math.max(0, r.scrollWidth - innerWidth));
+      travel = Math.max(0, ...rows.map(r => r._t));
       pin = travel / SPEED;
       g.style.height = (innerHeight + pin) + 'px';
     }
     const prog = () => { const r = g.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / Math.max(1, pin))); };
-    function tick(){
-      if (mq.matches) return;
-      const p = prog();
+    // eased (inertial) follow: rows glide toward the scroll position instead of snapping to it
+    let cur = 0, target = 0, raf = 0;
+    function render(p){
       rows.forEach(r => {
-        const t = Math.max(0, r.scrollWidth - innerWidth);
+        const t = r._t || 0;
         const x = r.dataset.dir === '1' ? -p*t : -(1-p)*t;
-        r.style.transform = `translate3d(${x}px,0,0)`;
+        r.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
       });
       bar.style.width = (p*100) + '%';
     }
-    let raf=0; const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})};
+    function loop(){
+      raf = 0;
+      if (mq.matches) return;
+      target = prog();
+      cur += (target - cur) * 0.085;
+      if (Math.abs(target - cur) < 0.0002) cur = target;
+      render(cur);
+      if (cur !== target) raf = requestAnimationFrame(loop);
+    }
+    const req = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    const tick = () => { target = cur = prog(); render(cur); };
     addEventListener('scroll',req,{passive:true});
-    addEventListener('resize',()=>{size();req()}); mq.addEventListener('change',()=>{size();req()});
+    addEventListener('resize',()=>{size();tick()}); mq.addEventListener('change',()=>{size();tick()});
     addEventListener('load',()=>{size();tick()}); size(); tick();
 
     function goTo(p, smooth){
