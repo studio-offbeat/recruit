@@ -92,7 +92,7 @@
   .g-bar:hover,.g-bar.drag{height:3px}
   .g-bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--fg);pointer-events:none}
   .g-rows.grab{cursor:grab}
-  @media (max-width:800px){.shot{height:22vh}.g-sticky{gap:20px}}
+  @media (max-width:800px){.g-sticky{height:100svh;gap:16px}.shot{height:min(30svh,260px)}}
   @media (prefers-reduced-motion:reduce){
     .gallery{height:auto}
     .g-sticky{position:static;height:auto;padding:80px 0}
@@ -115,7 +115,7 @@
   .f-cap{grid-column:1/8;font-size:13px;color:var(--mute);font-family:Pretendard,sans-serif}
   .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
-  @media (max-width:800px){.f1,.f2,.f3,.f4,.f-cap{grid-column:1/13;grid-row:auto;margin-top:0}.f4{width:70%;justify-self:end}}
+  @media (max-width:800px){.f1,.f2,.f3,.f4,.f-cap{grid-column:1/13;grid-row:auto;margin-top:0}.f4{width:auto;justify-self:stretch;aspect-ratio:4/5!important}}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
   /* lightbox */
@@ -394,10 +394,14 @@
     let travel = 0, pin = 0, holdA = 0, holdB = 0; // holdA: pause before moving, holdB: pause after the last photo
     function size(){
       if (mq.matches){ g.style.height=''; rows.forEach(r=>r.style.transform=''); return; }
-      rows.forEach(r => r._t = Math.max(0, r.scrollWidth - innerWidth));
+      rows.forEach(r => {
+        const last = r.lastElementChild;
+        const padR = parseFloat(getComputedStyle(r).paddingRight) || 0;
+        r._t = Math.max(0, last.offsetLeft + last.offsetWidth + padR - innerWidth);
+      });
       travel = Math.max(0, ...rows.map(r => r._t));
       pin = travel / SPEED;
-      holdA = innerHeight * .17; holdB = innerHeight * .63;
+      holdA = innerHeight * .17; holdB = innerHeight * (innerWidth < 800 ? .2 : .63);
       g.style.height = (innerHeight + holdA + pin + holdB) + 'px';
     }
     const prog = () => { const r = g.getBoundingClientRect(); return Math.min(1, Math.max(0, (-r.top - holdA) / Math.max(1, pin))); };
